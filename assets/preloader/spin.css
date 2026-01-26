@@ -1,0 +1,414 @@
+#playContainer {
+  margin: auto;
+
+  height: 20%;
+  max-width: 80%;
+  min-width: 40%;
+}
+
+#heartContainer {
+  margin: auto;
+  margin-top: 20%;
+}
+
+
+@font-face {
+  font-family: AllerDisplay;
+  src: url(AllerDisplay.ttf);
+}
+
+
+
+@keyframes proc_float {
+  from {
+    top: 0px;
+  }
+
+  to {
+    top: 2px;
+  }
+}
+
+
+body {
+  overflow: hidden;
+}
+
+#bp {
+  display: flex;
+  justify-content: center;
+  height: inherit;
+  width: inherit;
+}
+
+#block {
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  text-align: center;
+  width: fit-content;
+  font-size: 30px;
+  font-family: "AllerDisplay";
+
+}
+
+#preloader {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  z-index: 100;
+  display: block;
+}
+
+#preloaderBgDiv {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+#preloaderBg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+#preloaderContainer {
+  height: 100%;
+
+}
+
+#preloaderContent {
+  /*add width for landscape and portrait*/
+  /* margin:auto; */
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+#logoDiv {
+  display: flex;
+  align-content: center;
+  justify-content: space-around;
+  margin: auto;
+  top: 10%;
+  width: 90%;
+  max-height: 50%;
+  max-width: 520px;
+}
+
+#logoDiv img {
+
+  object-fit: contain;
+  /* max-height: 100%;
+  width: auto; */
+}
+
+
+#playButtonDiv {
+  padding-top: 11px;
+  display: block;
+  width: 80%;
+  max-width: 200px;
+  height: fit-content;
+  margin: auto;
+}
+
+#playImg {
+  cursor: pointer;
+  width: 100%;
+}
+
+.logo {
+  height: 100%;
+}
+
+.play {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30%;
+  margin-bottom: 5%;
+}
+
+
+.grow {
+  transition: .2s ease-in-out;
+}
+
+.grow:hover {
+  transform: scale(1.1);
+}
+
+.fadein {
+  -webkit-animation: .5s ease 0s normal forwards 1 fadein;
+  animation: .5s ease 0s normal forwards 1 fadein;
+}
+
+.fadeout {
+  -webkit-animation: .5s ease 0s normal forwards 1 fadeout;
+  animation: .5s ease 0s normal forwards 1 fadeout;
+}
+
+.scaleOnHover {
+  /* -webkit-animation: .5s ease 0s normal forwards 1 fadein; */
+  /* animation: .5s ease 0s normal forwards 1 fadein; */
+  transform: scale(1);
+
+}
+
+.scaleOnHover:hover {
+  transition: .1s ease-in-out;
+  transform: scale(1.02);
+  -webkit-transform: scale(1.02);
+}
+
+.scaleOnHover:not( :hover) {
+  transition: .1s ease-in-out;
+  transform: scale(1);
+  -webkit-transform: scale(1);
+}
+
+@keyframes showA {
+  0% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes showA {
+  0% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hideA {
+
+  100% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes hideA {
+
+  100% {
+    -webkit-transform: scale(0);
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+
+@keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0
+  }
+}
+
+@-webkit-keyframes fadeout {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0
+  }
+}
+
+.show {
+  -webkit-animation: .5s ease 0s normal forwards 1 showA;
+  animation: .5s ease 0s normal forwards 1 showA;
+}
+
+.hide {
+  -webkit-animation: .5s ease 0s normal forwards 1 hideA;
+  animation: .5s ease 0s normal forwards 1 hideA;
+}
+
+.signal {
+
+  -webkit-animation: lds-ripple 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  animation: lds-ripple 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+
+  animation-iteration-count: infinite;
+}
+
+.signal div:nth-child(1) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: 0s;
+  animation-delay: 0s;
+}
+
+.signal div:nth-child(2) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: .3s;
+  animation-delay: .3s;
+}
+
+.signal div:nth-child(3) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: .6s;
+  animation-delay: .6s;
+}
+
+.signal div:nth-child(4) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: .9s;
+  animation-delay: .9s;
+}
+
+.signal div:nth-child(5) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: 1.2s;
+  animation-delay: 1.2s;
+}
+
+.signal div:nth-child(6) {
+  animation: pulsateRipple 2s ease-out;
+  animation-iteration-count: infinite;
+  -webkit-animation-delay: 1.5s;
+  animation-delay: 1.5s;
+}
+
+@keyframes pulsateRipple {
+  0% {
+    transform: scale(.1);
+    -webkit-transform: scale(.1);
+    opacity: 0.0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    -webkit-transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.finalSignal {
+
+  -webkit-animation: lds-ripple 2s cubic-bezier(0, 0.2, 0.8, 1) 1;
+  animation: lds-ripple 2s cubic-bezier(0, 0.2, 0.8, 1) 1;
+
+  animation-iteration-count: 1;
+}
+
+.finalSignal div:nth-child(1) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: 0s;
+  animation-delay: 0s;
+}
+
+.finalSignal div:nth-child(2) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: .3s;
+  animation-delay: .3s;
+}
+
+.finalSignal div:nth-child(3) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: .6s;
+  animation-delay: .6s;
+}
+
+.finalSignal div:nth-child(4) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: .9s;
+  animation-delay: .9s;
+}
+
+.finalSignal div:nth-child(5) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: 1.2s;
+  animation-delay: 1.2s;
+}
+
+.finalSignal div:nth-child(6) {
+  animation: pulsateRippleFinal 2s ease-out;
+  animation-iteration-count: 1;
+  -webkit-animation-delay: 1.5s;
+  animation-delay: 1.5s;
+}
+
+@keyframes pulsateRippleFinal {
+
+  100% {
+    transform: scale(1);
+    -webkit-transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.noselect {
+  -webkit-touch-callout: none;
+  /* iOS Safari */
+  -webkit-user-select: none;
+  /* Safari */
+  -khtml-user-select: none;
+  /* Konqueror HTML */
+  -moz-user-select: none;
+  /* Old versions of Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
+}
